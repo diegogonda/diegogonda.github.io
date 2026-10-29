@@ -1,23 +1,579 @@
-
 <!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diego Gonda Pérez | Currículum Digital</title>
-    <meta name="description" content="Currículum digital de Diego Gonda Pérez, Software Engineer" />
-    <meta name="author" content="Diego Gonda Pérez" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <!-- Apple-style system fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-    <meta property="og:image" content="/og-image.png" />
-    <script type="module" crossorigin src="/assets/index-CR54tpGI.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CyXki--B.css">
-  </head>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diego Gonda Pérez | Head of Engineering & Technical Leader</title>
+  <meta name="description" content="Sitio web ejecutivo de Diego Gonda Pérez - Head of Engineering / VP of Engineering especializado en sistemas distribuidos, alta escala y liderazgo técnico.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-  <body>
-    <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-  </body>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom background pattern & glow effects */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    .badge-blur {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white relative min-h-screen">
+
+  <!-- Subtle ambient top glow -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-sky-500/10 blur-[130px] rounded-full pointer-events-none -z-10"></div>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          DG
+        </div>
+        <span class="font-bold tracking-tight text-white group-hover:text-sky-400 transition-colors">
+          Diego Gonda
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#impacto" class="hover:text-white transition-colors">Métricas</a>
+        <a href="#casos" class="hover:text-white transition-colors">Casos de Estudio</a>
+        <a href="#cv-section" class="hover:text-white transition-colors">Currículum</a>
+        <a href="#stack" class="hover:text-white transition-colors">Stack & Liderazgo</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <a href="https://linkedin.com/in/diego-gonda" target="_blank" rel="noopener noreferrer" 
+           class="p-2 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors" title="LinkedIn">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+        </a>
+        <a href="https://github.com/diegogonda" target="_blank" rel="noopener noreferrer" 
+           class="p-2 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors" title="GitHub">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </a>
+        <a href="cv/cv_es.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-all shadow-sm shadow-sky-500/20">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          Descargar CV (PDF)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative pt-16 pb-14 px-4 sm:px-6 max-w-6xl mx-auto bg-grid-pattern">
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 border border-sky-500/30 text-sky-400 mb-6 badge-blur">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Disponible para retos de Liderazgo Técnico (Head / VP / Director)
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-5">
+        Diego Gonda Pérez
+      </h1>
+      
+      <p class="text-lg sm:text-xl font-medium text-sky-400 mb-6">
+        Head of Engineering · VP of Engineering · Distributed Systems & Technical Leadership
+      </p>
+
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+        Ingeniero en Telecomunicaciones con más de 10 años impulsando arquitecturas tecnológicas críticas y liderando equipos multidisciplinares de ingeniería. Especializado en sistemas desacoplados orientados a eventos, bases de datos a escala de terabytes, despliegues continuos sin tiempo de caída e implantación pionera de IA en metodologías de desarrollo.
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#casos" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-lg shadow-sky-500/25">
+          <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+          Ver Casos de Impacto
+        </a>
+        <a href="#cv-section" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-200 transition-colors">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          Explorar Currículum
+        </a>
+        <button onclick="copyEmail()" id="copyBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition-colors">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>diegoperezgonda@gmail.com</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics / KPI Strip -->
+  <section id="impacto" class="py-10 border-y border-slate-800/80 bg-slate-900/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+        
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1">+12</div>
+          <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Ingenieros a cargo</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">+100k</div>
+          <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Pedidos diarios B2B</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1">+600k €</div>
+          <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Transacciones / día</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">10 TB</div>
+          <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">BBDD crítica</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mb-1">&gt;99.99%</div>
+          <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Uptime / SLA</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 mb-1">-95%</div>
+          <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Latencia ERPs</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Section -->
+  <section id="casos" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-semibold text-sky-400 tracking-wider uppercase">Casos de Éxito & Arquitectura</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Impacto Técnico y Estratégico Demostrado</h2>
+      </div>
+      <p class="text-sm text-slate-400 max-w-md">
+        Casos reales donde la ingeniería de sistemas distribuidos, la gobernanza y la automatización se tradujeron en rentabilidad y disponibilidad continua.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Case 1 -->
+      <article class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="w-10 h-10 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 uppercase">Arquitectura & Escala</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Escala y Resiliencia E-Commerce B2B</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Diseño e implementación de una plataforma orientada a eventos (EDA) y microservicios que procesa más de 100.000 pedidos/día y más de 600.000 € diarios para 13.000 clientes, sosteniendo bases de datos de 10 TB con un SLA sostenido >99.99%.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800 text-xs font-mono text-slate-400 flex flex-wrap gap-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">RabbitMQ</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">EDA</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">10 TB VLDB</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">SLA 99.99%</span>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="git-pull-request" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-semibold text-emerald-400 uppercase">Cultura & DevOps</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Transformación Zero-Downtime CI/CD</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Evolución radical de despliegues manuales por FTP a pipelines automáticos en GitLab CI con pruebas dinámicas y estáticas (SonarQube, PHPStan, PHPUnit, JUnit). Se erradicaron caídas en despliegues permitiendo releases instantáneas los viernes con mecanismos de rollback.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800 text-xs font-mono text-slate-400 flex flex-wrap gap-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">GitLab CI</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">SonarQube</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Docker</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Zero-Downtime</span>
+        </div>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 uppercase">Rendimiento Crítico</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Optimización de Integración con ERPs</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Construcción de un microservicio de intermediación y optimización de caché distribuida sobre plataformas ERP heredadas. Se redujo drásticamente el tiempo de consulta crítica de 4,5 segundos a menos de 200 milisegundos (-95% de latencia).
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800 text-xs font-mono text-slate-400 flex flex-wrap gap-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Microservicios</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Redis</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">200ms Response</span>
+        </div>
+      </article>
+
+      <!-- Case 4 -->
+      <article class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-semibold text-purple-400 uppercase">Innovación Metodológica</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Spec-Driven Development & Harness Eng.</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Implementación de especificaciones formales asistidas por modelos de lenguaje y diseño de bancos de pruebas controlados (Harness Engineering) para automatizar la generación de suites de test y acelerar el ciclo de desarrollo sin generar deuda técnica.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800 text-xs font-mono text-slate-400 flex flex-wrap gap-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Spec-Driven</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Harness Eng.</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">AI Workflows</span>
+        </div>
+      </article>
+
+      <!-- Case 5 -->
+      <article class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="w-10 h-10 rounded-lg bg-pink-500/10 text-pink-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-semibold text-pink-400 uppercase">Impacto en Facturación</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Venta Asistida CCaaS (+10% Ventas)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Integración de la API de Diabolocom (CCaaS) con el catálogo B2B. Los operadores de soporte y call center pueden conectarse directamente con la sesión del cliente por llamada y cursar pedidos en tiempo real, incrementando las ventas un 10%.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800 text-xs font-mono text-slate-400 flex flex-wrap gap-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Diabolocom API</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">CCaaS</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">+10% Revenue</span>
+        </div>
+      </article>
+
+      <!-- Case 6 -->
+      <article class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-sky-500/40 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <i data-lucide="messages-square" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-semibold text-blue-400 uppercase">Operativa & Omnicanalidad</span>
+          <h3 class="text-lg font-bold text-white mt-1 mb-2">Centralización y Soporte Omnicanal</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            Sustitución de canales dispersos (teléfono aislado, WhatsApp, correos no vinculados) por una arquitectura centralizada con Zendesk. Eliminación del 100% de quejas por incidencias perdidas y reparto equilibrado de tickets entre agentes.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800 text-xs font-mono text-slate-400 flex flex-wrap gap-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Zendesk</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Omnichannel</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Zero Lost Tickets</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Interactive CV Viewer Section -->
+  <section id="cv-section" class="py-16 bg-slate-900/50 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-8 mb-8 border-b border-slate-800 gap-4">
+        <div>
+          <span class="text-xs font-semibold text-sky-400 tracking-wider uppercase">Documento Oficial</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Currículum Vitae Ejecutivo</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="cv/cv_es.pdf" target="_blank"  class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors shadow-sm shadow-sky-500/20">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Descargar PDF Oficial (2 Págs)
+          </a>
+        </div>
+      </div>
+
+      <!-- CV Paper Mockup Container -->
+      <div class="bg-slate-950 rounded-2xl border border-slate-800 p-6 sm:p-10 shadow-2xl">
+        
+        <!-- Header of CV -->
+        <div class="border-b-2 border-slate-800 pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Diego Gonda Pérez</h3>
+            <div class="text-sky-400 font-semibold text-sm sm:text-base mt-1">
+              Head of Engineering | VP of Engineering | Technical Director
+            </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 mt-3 font-mono">
+              <span>📍 Vigo, España</span>
+              <span>✉️ diegoperezgonda@gmail.com</span>
+              <span>📞 +34 666 748 883</span>
+              <span>🔗 linkedin.com/in/diego-gonda</span>
+            </div>
+          </div>
+          <div class="text-right hidden sm:block">
+            <span class="px-3 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Uptime &gt;99.99%</span>
+          </div>
+        </div>
+
+        <!-- CV Executive Summary -->
+        <div class="mb-8">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-1 mb-3">
+            Perfil Ejecutivo
+          </h4>
+          <p class="text-sm text-slate-300 leading-relaxed text-justify">
+            Ingeniero en Telecomunicaciones con más de 10 años de experiencia transformando arquitecturas tecnológicas y liderando equipos multidisciplinares de ingeniería. Especializado en sistemas desacoplados orientados a eventos (EDA), bases de datos a gran escala (10 TB) y plataformas B2B de alto rendimiento transaccional (+100.000 pedidos/día y +600.000 €/día). Experto en modernización de ciclo de vida con despliegues continuos sin tiempo de caída e implantación pionera de IA en metodologías de desarrollo (Spec-Driven Development y Harness Engineering).
+          </p>
+        </div>
+
+        <!-- Experience Entry -->
+        <div class="mb-8">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800 pb-1 mb-4">
+            Experiencia Laboral Destacada
+          </h4>
+          
+          <div class="space-y-6">
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+                <span class="text-base font-bold text-white">Head of Engineering / Líder Técnico</span>
+                <span class="text-xs font-mono text-slate-400">2016 – Actualidad · Grupo Recalvi (Recalvi Parts / Movelco)</span>
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-slate-300 list-disc list-inside">
+                <li><strong class="text-white">Liderazgo y Gestión de Personas:</strong> Dirección de 12 ingenieros (software, sistemas, soporte). Responsable íntegro de contratación técnica y planes de capacitación técnica continua.</li>
+                <li><strong class="text-white">Escala y Alta Disponibilidad:</strong> Arquitectura del core e-commerce B2B que procesa +100k pedidos y +600k € diarios sobre 10 TB de datos con SLA >99.99%.</li>
+                <li><strong class="text-white">Impacto Comercial:</strong> Integración de API Diabolocom (CCaaS) para venta asistida por llamada en el catálogo B2B, aumentando un 10% las ventas en 2026.</li>
+                <li><strong class="text-white">Zero-Downtime CI/CD:</strong> Modernización integral pasando de FTP a pipelines automatizados en GitLab CI con SonarQube, PHPStan y tests automatizados, permitiendo despliegues instantáneos cualquier día.</li>
+                <li><strong class="text-white">Microservicios y Rendimiento:</strong> Optimización de intermediación sobre ERPs legados reduciendo latencias de 4.5 segundos a menos de 200 milisegundos.</li>
+                <li><strong class="text-white">Adopción de IA en Ingeniería:</strong> Pionero en Spec-Driven Development y Harness Engineering, reduciendo ambigüedades y acelerando la generación de suites de testing con IA.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+                <span class="text-base font-bold text-white">Consultor y Desarrollador Web Senior</span>
+                <span class="text-xs font-mono text-slate-400">2013 – 2016 · Profesional Independiente (Freelance)</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-300">
+                Diseño, desarrollo y optimización de plataformas web a medida para PYMEs, auditorías técnicas de rendimiento y administración de bases de datos relacionales en entornos Linux.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic & Certifications -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-800">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Formación Académica</h4>
+            <div class="text-sm font-semibold text-white">Ingeniería en Telecomunicaciones</div>
+            <div class="text-xs text-slate-400">Especialidad en Sistemas de Comunicación · Universidade de Vigo (2015)</div>
+            <div class="text-sm font-semibold text-white mt-3">Técnico Superior Telecomunicaciones e Informáticos</div>
+            <div class="text-xs text-slate-400">IES Ricardo Mella (2009)</div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Certificaciones Clave</h4>
+            <ul class="text-xs text-slate-300 space-y-1">
+              <li>• Apache NiFi: Flujos de datos, Pipelines y Procesos ETL (2024)</li>
+              <li>• Dirección y Gestión de Proyectos TI Ágiles con Scrum (2023)</li>
+              <li>• Continuous Delivery & DevOps - MIT Coursera (2022)</li>
+              <li>• Selenium Test Execution on Docker Containers - Coursera (2022)</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack & Leadership Capabilities -->
+  <section id="stack" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="mb-10">
+      <span class="text-xs font-semibold text-sky-400 tracking-wider uppercase">Conocimiento Integral</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Stack Tecnológico & Competencias de Liderazgo</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Card 1: Liderazgo & Metodología -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center gap-2 mb-4 text-sky-400">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <h3 class="font-bold text-white text-base">Liderazgo & Estrategia</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Gestión de Equipos (12 pax)</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Hiring Técnico</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Code Reviews & Mentoring</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">SLAs / SLOs (>99.99%)</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Metodologías Ágiles / Scrum</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Relación con Stakeholders</span>
+        </div>
+      </div>
+
+      <!-- Card 2: IA & Metodologías Modernas -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center gap-2 mb-4 text-purple-400">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <h3 class="font-bold text-white text-base">IA Aplicada a Ingeniería</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-300">Spec-Driven Development</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-300">Harness Engineering</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Testing Predictivo</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">LLMs en Pipelines Técnicos</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Revisión de Código con IA</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Arquitectura & Backend -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center gap-2 mb-4 text-emerald-400">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+          <h3 class="font-bold text-white text-base">Arquitectura & Backend</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Event-Driven Architecture</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Microservicios</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">RabbitMQ</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">PHP 8 / Slim / CodeIgniter</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">TypeScript / Node.js</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Java / RESTful APIs</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Bases de Datos -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center gap-2 mb-4 text-amber-400">
+          <i data-lucide="database" class="w-5 h-5"></i>
+          <h3 class="font-bold text-white text-base">Datos & Alta Escala</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300">VLDB hasta 10 TB</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">MySQL / MariaDB</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Redis (Caching/Sessions)</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">MongoDB</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Optimización de Consultas</span>
+        </div>
+      </div>
+
+      <!-- Card 5: DevOps & Observabilidad -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center gap-2 mb-4 text-sky-400">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+          <h3 class="font-bold text-white text-base">DevOps & Observabilidad</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">GitLab CI/CD</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Docker</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Prometheus & Grafana</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">NGINX</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Linux (Debian / Alpine)</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">SonarQube / PHPStan</span>
+        </div>
+      </div>
+
+      <!-- Card 6: Plataformas & Integraciones -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center gap-2 mb-4 text-pink-400">
+          <i data-lucide="cloud" class="w-5 h-5"></i>
+          <h3 class="font-bold text-white text-base">SaaS & Plataformas</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Zendesk Suite</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Diabolocom CCaaS API</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Integración con ERPs</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Apache NiFi</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-slate-200">Jira & Confluence</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="text-base font-bold text-white">Diego Gonda Pérez</div>
+        <div class="text-xs text-slate-400 mt-1">Head of Engineering | Distributed Systems & Technical Leadership</div>
+        <div class="text-xs text-slate-500 mt-0.5">Vigo, Galicia, España</div>
+      </div>
+
+      <div class="flex items-center gap-4 text-sm">
+        <a href="mailto:diegoperezgonda@gmail.com" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          Email
+        </a>
+        <a href="https://linkedin.com/in/diego-gonda" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+          LinkedIn
+        </a>
+        <a href="https://github.com/diegogonda" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          GitHub
+        </a>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono">
+        © 2026 Diego Gonda
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toast" class="fixed bottom-6 right-6 px-4 py-2.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold shadow-lg transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4"></i>
+    <span>Email copiado al portapapeles</span>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Clipboard copy helper with feedback
+    function copyEmail() {
+      var email = 'diegoperezgonda@gmail.com';
+      var tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      var toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(function() {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+  </script>
+</body>
 </html>
